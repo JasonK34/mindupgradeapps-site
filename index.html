@@ -320,20 +320,37 @@
       right: 80px;
       width: 260px;
       height: 260px;
-      background: var(--accent);
+      background: #B0382F;
       border-radius: 50%;
       filter: blur(80px);
-      opacity: 0.3;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .callout-card::after {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: 80px;
+      width: 260px;
+      height: 260px;
+      background: #2C4A7C;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
       pointer-events: none;
     }
 
     .callout-eyebrow {
       font-size: 0.7rem;
-      font-weight: 500;
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
       margin-bottom: 16px;
+      background: linear-gradient(90deg, #5B9BF0, #FF5C4D);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .callout-title {
