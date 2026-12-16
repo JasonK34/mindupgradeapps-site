@@ -316,28 +316,28 @@
     .callout-card::before {
       content: '';
       position: absolute;
-      bottom: -80px;
-      right: 80px;
-      width: 260px;
-      height: 260px;
-      background: #B0382F;
+      bottom: -110px;
+      right: -40px;
+      width: 240px;
+      height: 240px;
+      background: #FF3B30;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.35;
+      filter: blur(90px);
+      opacity: 0.4;
       pointer-events: none;
     }
 
     .callout-card::after {
       content: '';
       position: absolute;
-      top: -80px;
-      left: 80px;
-      width: 260px;
-      height: 260px;
-      background: #2C4A7C;
+      top: -110px;
+      left: -40px;
+      width: 240px;
+      height: 240px;
+      background: #3A7BFF;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.35;
+      filter: blur(90px);
+      opacity: 0.4;
       pointer-events: none;
     }
 
@@ -347,11 +347,9 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 16px;
-      background: linear-gradient(90deg, #5B9BF0, #FF5C4D);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
     }
+    .callout-eyebrow .left { color: #5B9BF0; }
+    .callout-eyebrow .right { color: #FF5C4D; }
 
     .callout-title {
       font-family: 'DM Serif Display', serif;
@@ -616,7 +614,7 @@
   <section class="hero-callout">
     <div class="callout-card">
       <div class="callout-content">
-        <p class="callout-eyebrow">Featured App</p>
+        <p class="callout-eyebrow"><span class="left">Featured</span> <span class="right">App</span></p>
         <h2 class="callout-title">Bylinx</h2>
         <p class="callout-desc">The same story, told from both sides. Bylinx surfaces matching articles from the Left and Right, then breaks down where they agree, where they diverge, and what's actually happening.</p>
         <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
