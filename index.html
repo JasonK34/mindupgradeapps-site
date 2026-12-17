@@ -302,7 +302,19 @@
     }
 
     .callout-card {
-      background: var(--ink);
+      /* Hard-edged navy/crimson split with a thin near-black seam, built
+         from gradient color-stop pairs (same color twice in a row) rather
+         than a smooth transition, so the two halves never blend into
+         purple at the middle. */
+      background: linear-gradient(
+        90deg,
+        #14295C 0%,
+        #14295C calc(50% - 1.5px),
+        #0B0B0B calc(50% - 1.5px),
+        #0B0B0B calc(50% + 1.5px),
+        #6E1620 calc(50% + 1.5px),
+        #6E1620 100%
+      );
       border-radius: 28px;
       padding: 52px;
       display: grid;
@@ -313,31 +325,34 @@
       overflow: hidden;
     }
 
+    /* Crimson-half glow, kept near the bottom-right corner so it doesn't
+       reach across the seam into the navy half. */
     .callout-card::before {
       content: '';
       position: absolute;
-      bottom: -110px;
-      right: -40px;
-      width: 240px;
-      height: 240px;
-      background: #FF3B30;
+      bottom: -90px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      background: #8E1E2A;
       border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.4;
+      filter: blur(70px);
+      opacity: 0.55;
       pointer-events: none;
     }
 
+    /* Navy-half glow, kept near the top-left corner for the same reason. */
     .callout-card::after {
       content: '';
       position: absolute;
-      top: -110px;
-      left: -40px;
-      width: 240px;
-      height: 240px;
-      background: #3A7BFF;
+      top: -90px;
+      left: -60px;
+      width: 220px;
+      height: 220px;
+      background: #1E3A80;
       border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.4;
+      filter: blur(70px);
+      opacity: 0.55;
       pointer-events: none;
     }
 
@@ -348,21 +363,21 @@
       text-transform: uppercase;
       margin-bottom: 16px;
     }
-    .callout-eyebrow .left { color: #5B9BF0; }
-    .callout-eyebrow .right { color: #FF5C4D; }
+    .callout-eyebrow .left { color: #9DB8F2; }
+    .callout-eyebrow .right { color: #F2A0A6; }
 
     .callout-title {
       font-family: 'DM Serif Display', serif;
       font-size: 2.6rem;
       letter-spacing: -0.03em;
-      color: white;
+      color: #FFFFFF;
       margin-bottom: 16px;
       line-height: 1.1;
     }
 
     .callout-desc {
       font-size: 0.95rem;
-      color: rgba(255,255,255,0.55);
+      color: #E8E8EC;
       line-height: 1.7;
       margin-bottom: 32px;
       max-width: 420px;
@@ -394,12 +409,30 @@
       height: 140px;
       border-radius: 32px;
       display: block;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+      /* Layered shadow — a tight near shadow plus the original soft wide
+         one — so the icon's light background visibly lifts off the
+         crimson half instead of looking stuck on top of it. */
+      box-shadow: 0 10px 20px rgba(0,0,0,0.45), 0 24px 60px rgba(0,0,0,0.5);
     }
 
     @media (max-width: 600px) {
       .hero-callout { padding: 100px 20px 0; }
-      .callout-card { grid-template-columns: 1fr; padding: 36px; gap: 28px; }
+      .callout-card {
+        grid-template-columns: 1fr;
+        padding: 36px;
+        gap: 28px;
+        /* Stacked layout: split top/bottom instead of left/right, same
+           hard-seam technique so the colors still don't blend. */
+        background: linear-gradient(
+          180deg,
+          #14295C 0%,
+          #14295C calc(50% - 1.5px),
+          #0B0B0B calc(50% - 1.5px),
+          #0B0B0B calc(50% + 1.5px),
+          #6E1620 calc(50% + 1.5px),
+          #6E1620 100%
+        );
+      }
       .callout-icon-wrap { justify-content: flex-start; }
       .callout-icon { width: 96px; height: 96px; border-radius: 22px; }
       .callout-title { font-size: 1.9rem; }
